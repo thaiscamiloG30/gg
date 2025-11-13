@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Road Map 2026 - The Growler</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        /* Esconde todos os slides por padrão */
+        .slide {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+        }
+        /* Mostra o slide ativo */
+        .slide.active {
+            display: block;
+            opacity: 1;
+        }
+        /* Efeito de fade-in para elementos */
+        .fade-in {
+            animation: fadeIn 0.8s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- NOVOS ESTILOS PARA O MODAL GEMINI --- */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(4px);
+            z-index: 50;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-content {
+            background: #2d3748; /* bg-gray-700 */
+            color: white;
+            padding: 2rem;
+            border-radius: 0.5rem;
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+        .gemini-btn {
+            background-color: #f6ad55; /* orange-400 */
+            color: #2d3748; /* gray-700 */
+            font-weight: bold;
+            padding: 0.5rem 1rem;
+            border-radius: 0.375rem;
+            margin-top: 1.5rem;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+        .gemini-btn:hover {
+            background-color: #ed8936; /* orange-500 */
+        }
+        #modal-close-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        #modal-event-selector button {
+            background-color: #4a5568; /* gray-600 */
+            margin: 0.25rem;
+            padding: 0.5rem 1rem;
+            border-radius: 0.375rem;
+            transition: background-color 0.2s;
+        }
+        #modal-event-selector button:hover {
+            background-color: #f6ad55; /* orange-400 */
+            color: #2d3748;
+        }
+        #modal-result-area {
+            background: #1a202c; /* gray-900 */
+            border: 1px solid #4a5568; /* gray-600 */
+            padding: 1rem;
+            border-radius: 0.375rem;
+            margin-top: 1rem;
+            min-height: 150px;
+            white-space: pre-wrap; /* Mantém a formatação do texto */
+            font-family: monospace;
+        }
+        #modal-copy-btn {
+            background-color: #68d391; /* green-400 */
+            color: #1a202c;
+            font-weight: bold;
+            padding: 0.5rem 1rem;
+            border-radius: 0.375rem;
+            margin-top: 1rem;
+            cursor: pointer;
+            display: none; /* Começa escondido */
+        }
+        .loader {
+            border: 4px solid #4a5568; /* gray-600 */
+            border-top: 4px solid #f6ad55; /* orange-400 */
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 2rem auto;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-white flex items-center justify-center min-h-screen p-4">
+
+    <!-- Container Principal da Apresentação -->
+    <div class="relative w-full max-w-5xl aspect-[16/9] bg-gray-800 rounded-lg shadow-2xl overflow-hidden">
+        
+        <!-- Slides -->
+        <div id="presentation-container" class="w-full h-full">
+
+            <!-- Slide 1: Capa -->
+            <div class="slide active w-full h-full flex flex-col items-center justify-center text-center p-8 bg-black">
+                <img src="image_27cde8.png" alt="Logo The Growler" class="w-48 h-48 md:w-64 md:h-64 mb-6 fade-in">
+                <h1 class="text-3xl md:text-5xl font-black text-white fade-in" style="animation-delay: 0.2s;">Road Map 2026</h1>
+                <h2 class="text-xl md:text-3xl text-orange-400 font-bold fade-in" style="animation-delay: 0.4s;">O Ano da Família The Growler</h2>
+                <p class="text-lg text-gray-300 mt-4 fade-in" style="animation-delay: 0.6s;">Uma estratégia de marketing e eventos focada em picos de venda.</p>
+            </div>
+
+            <!-- Slide 2: Linha do Tempo -->
+            <div class="slide w-full h-full flex flex-col items-center justify-center p-8 md:p-12">
+                <h2 class="text-3xl md:text-4xl font-black text-orange-400 mb-8 fade-in text-center">Linha do Tempo 2026: Nossas Ações Chave</h2>
+                <div class="w-full max-w-3xl fade-in" style="animation-delay: 0.2s;">
+                    <ul class="grid grid-cols-2 md:grid-cols-3 gap-x-8 gap-y-4 text-lg md:text-xl">
+                        <li class="mb-2"><strong class="text-orange-400">JAN:</strong> Verão Refrescante</li>
+                        <li class="mb-2"><strong class="text-orange-400">FEV:</strong> CarnaRock</li>
+                        <li class="mb-2"><strong class="text-orange-400">MAR:</strong> St. Patrick's Week</li>
+                        <li class="mb-2"><strong class="text-orange-400">ABR:</strong> Páscoa Harmonizada</li>
+                        <li class="mb-2"><strong class="text-orange-400">MAI:</strong> Minha Mãe é Rock'n'Roll</li>
+                        <li class="mb-2"><strong class="text-orange-400">JUN:</strong> Arraiá do Rock</li>
+                        <li class="mb-2"><strong class="text-orange-400">JUL:</strong> Semana do Rock</li>
+                        <li class="mb-2"><strong class="text-orange-400">AGO:</strong> Pais Mestre Cervejeiro</li>
+                        <li class="mb-2"><strong class="text-orange-400">SET:</strong> Oktober-Rock-Fest</li>
+                        <li class="mb-2"><strong class="text-orange-400">OUT:</strong> Halloween Irlandês</li>
+                        <li class="mb-2"><strong class="text-orange-400">NOV:</strong> Black Growler</li>
+                        <li class="mb-2"><strong class="text-orange-400">DEZ:</strong> Natal Cervejeiro</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Slide 3: Pilares -->
+            <div class="slide w-full h-full flex flex-col items-center justify-center p-8 md:p-12">
+                <h2 class="text-3xl md:text-4xl font-black text-orange-400 mb-8 fade-in text-center">Nossos 4 Pilares de Ação</h2>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6 w-full max-w-4xl text-center">
+                    <div class="bg-gray-700 p-4 rounded-lg shadow-lg fade-in" style="animation-delay: 0.2s;">
+                        <h3 class="text-xl font-bold mb-2">Comunidade</h3>
+                        <p class="text-gray-300">Nossa "Família". Foco no atendimento premiado e no ambiente pet friendly.</p>
+                    </div>
+                    <div class="bg-gray-700 p-4 rounded-lg shadow-lg fade-in" style="animation-delay: 0.4s;">
+                        <h3 class="text-xl font-bold mb-2">Vibe</h3>
+                        <p class="text-gray-300">Rock & Pub Irlandês. Autenticidade, bandas ao vivo e ambiente "instagramável".</p>
+                    </div>
+                    <div class="bg-gray-700 p-4 rounded-lg shadow-lg fade-in" style="animation-delay: 0.6s;">
+                        <h3 class="text-xl font-bold mb-2">Qualidade</h3>
+                        <p class="text-gray-300">Gourmet & Artesanal. Excelência nos chopes, drinks e no food truck.</p>
+                    </div>
+                    <div class="bg-gray-700 p-4 rounded-lg shadow-lg fade-in" style="animation-delay: 0.8s;">
+                        <h3 class="text-xl font-bold mb-2">Referência</h3>
+                        <p class="text-gray-300">O Melhor Pub! Usar o prêmio de 2022 como selo de qualidade e confiança.</p>
+                    </div>
+                </div>
+                <img src="image_27d12c.png" alt="Equipe The Growler" class="mt-8 rounded-lg shadow-xl max-h-48 md:max-h-64 fade-in" style="animation-delay: 1s;">
+            </div>
+
+            <!-- Slide 4: Q1 -->
+            <div class="slide w-full h-full flex flex-col md:flex-row items-center justify-center p-8 md:p-12 gap-8">
+                <div class="w-full md:w-1/2 fade-in">
+                    <h2 class="text-3xl md:text-4xl font-black text-orange-400 mb-6">☀️ Q1: Verão & O Grande Evento</h2>
+                    <ul class="list-disc pl-5 space-y-3 text-lg">
+                        <li><strong>JAN (Summer Beer Fest):</strong> Foco em chopes leves (Sours, Lagers, IPAs) e porções refrescantes.</li>
+                        <li><strong>FEV (CarnaRock):</strong> "Aqui o rock não para". Marchinhas em versão rock e concurso "CarnaPet".</li>
+                        <li><strong>MAR (St. Patrick's WEEK):</strong> O evento do ano! Chopp verde, bandas de folk/rock e "Burger Irlandês".</li>
+                    </ul>
+                    <!-- BOTÃO GEMINI ADICIONADO -->
+                    <button onclick="openGeminiModal('Q1')" class="gemini-btn">✨ Gerar Post de Instagram</button>
+                </div>
+                <div class="w-full md:w-1/2 fade-in" style="animation-delay: 0.2s;">
+                    <img src="image_27ce21.png" alt="Área externa do The Growler" class="rounded-lg shadow-2xl object-cover w-full h-64 md:h-80">
+                </div>
+            </div>
+
+            <!-- Slide 5: Q2 -->
+            <div class="slide w-full h-full flex flex-col md:flex-row-reverse items-center justify-center p-8 md:p-12 gap-8">
+                <div class="w-full md:w-1/2 fade-in">
+                    <h2 class="text-3xl md:text-4xl font-black text-orange-400 mb-6">🍂 Q2: Outono & Experiências</h2>
+                    <ul class="list-disc pl-5 space-y-3 text-lg">
+                        <li><strong>ABR (Páscoa Harmonizada):</strong> Chopes escuros (Stouts) com chocolate. Prato com bacalhau no food truck.</li>
+                        <li><strong>MAI (Minha Mãe é Rock'n'Roll):</strong> Mãe que vier com filho(a) ganha a primeira bebida de cortesia.</li>
+                        <li><strong>JUN (Arraiá do Rock):</strong> Quentão com destilado artesanal, comidas típicas gourmet e rock junino.</li>
+                    </ul>
+                    <!-- BOTÃO GEMINI ADICIONADO -->
+                    <button onclick="openGeminiModal('Q2')" class="gemini-btn">✨ Gerar Post de Instagram</button>
+                </div>
+                <div class="w-full md:w-1/2 fade-in" style="animation-delay: 0.2s;">
+                    <img src="image_27ce25.png" alt="Interior do pub" class="rounded-lg shadow-2xl object-cover w-full h-64 md:h-80">
+                </div>
+            </div>
+
+            <!-- Slide 6: Q3 -->
+            <div class="slide w-full h-full flex flex-col md:flex-row items-center justify-center p-8 md:p-12 gap-8">
+                <div class="w-full md:w-1/2 fade-in">
+                    <h2 class="text-3xl md:text-4xl font-black text-orange-400 mb-6">❄️ Q3: Inverno & Celebração</h2>
+                    <ul class="list-disc pl-5 space-y-3 text-lg">
+                        <li><strong>JUL (Semana do Rock):</strong> Celebrar o Dia 13/07 com as bandas mais pedidas e "Desafio de Bandas" local.</li>
+                        <li><strong>AGO (Pais Mestre Cervejeiro):</strong> Voucher de chopp para pais. Tap Takeover de cervejaria parceira.</li>
+                        <li><strong>SET (Oktober-Rock-Fest):</strong> Chopes alemães + Rock. Food truck com "Joelho de Porco Burger".</li>
+                    </ul>
+                    <!-- BOTÃO GEMINI ADICIONADO -->
+                    <button onclick="openGeminiModal('Q3')" class="gemini-btn">✨ Gerar Post de Instagram</button>
+                </div>
+                <div class="w-full md:w-1/2 fade-in" style="animation-delay: 0.2s;">
+                    <img src="image_27d0e8.png" alt="Copos de chopp" class="rounded-lg shadow-2xl object-cover w-full h-64 md:h-80">
+                </div>
+            </div>
+
+            <!-- Slide 7: Q4 -->
+            <div class="slide w-full h-full flex flex-col md:flex-row-reverse items-center justify-center p-8 md:p-12 gap-8">
+                <div class="w-full md:w-1/2 fade-in">
+                    <h2 class="text-3xl md:text-4xl font-black text-orange-400 mb-6">🎃 Q4: Fechamento de Ouro</h2>
+                    <ul class="list-disc pl-5 space-y-3 text-lg">
+                        <li><strong>OUT (Halloween Irlandês):</strong> Data autêntica (Samhain). Concurso de fantasia com prêmio e drinks temáticos.</li>
+                        <li><strong>NOV (Black Growler):</strong> Foco em *produto*. Descontos em Kits, Garrafas e pacotes de "Confra da Firma".</li>
+                        <li><strong>DEZ (Natal Cervejeiro):</strong> Kits de presente e "Growler da Virada" para as festas de Ano Novo.</li>
+                    </ul>
+                    <!-- BOTÃO GEMINI ADICIONADO -->
+                    <button onclick="openGeminiModal('Q4')" class="gemini-btn">✨ Gerar Post de Instagram</button>
+                </div>
+                <div class="w-full md:w-1/2 fade-in" style="animation-delay: 0.2s;">
+                    <img src="image_27ce44.png" alt="Garrafas Growler" class="rounded-lg shadow-2xl object-cover w-full h-64 md:h-80">
+                </div>
+            </div>
+
+            <!-- Slide 8: Ações Contínuas -->
+            <div class="slide w-full h-full flex flex-col md:flex-row items-center justify-center p-8 md:p-12 gap-8">
+                <div class="w-full md:w-1/2 fade-in">
+                    <h2 class="text-3xl md:text-4xl font-black text-orange-400 mb-6">🚀 Ações Contínuas</h2>
+                    <p class="text-xl mb-6">O que nos faz fortes o ano todo!</p>
+                    <ul class="list-disc pl-5 space-y-3 text-lg">
+                        <li><strong>Quarta:</strong> Doble Chopp (O melhor da cidade!)</li>
+                        <li><strong>Sexta & Sábado:</strong> Bandas de Rock</li>
+                        <li><strong>1º Domingo/Mês:</strong> Samba</li>
+                        <li><strong>Sempre:</strong> Ambiente Pet Friendly, banheiros limpos e o melhor atendimento.</li>
+                    </ul>
+                </div>
+                <div class="w-full md:w-1/2 fade-in" style="animation-delay: 0.2s;">
+                    <img src="image_27d0ed.png" alt="Lanche e drinks" class="rounded-lg shadow-2xl object-cover w-full h-64 md:h-80">
+                </div>
+            </div>
+
+             <!-- Slide 9: Fim -->
+            <div class="slide w-full h-full flex flex-col items-center justify-center text-center p-8 bg-black">
+                <img src="image_27cde8.png" alt="Logo The Growler" class="w-48 h-48 md:w-64 md:h-64 mb-6 fade-in">
+                <h1 class="text-3xl md:text-5xl font-black text-white fade-in" style="animation-delay: 0.2s;">Bora fazer 2026 ser épico!</h1>
+                <h2 class="text-xl md:text-3xl text-orange-400 font-bold fade-in" style="animation-delay: 0.4s;">A Família The Growler agradece.</h2>
+            </div>
+
+        </div>
+
+        <!-- Navegação -->
+        <button id="prev-btn" class="absolute top-1/2 left-4 -translate-y-1/2 z-20 bg-orange-500 text-white rounded-full w-12 h-12 flex items-center justify-center shadow-lg hover:bg-orange-600 transition-all opacity-70">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+        </button>
+        <button id="next-btn" class="absolute top-1/2 right-4 -translate-y-1/2 z-20 bg-orange-500 text-white rounded-full w-12 h-12 flex items-center justify-center shadow-lg hover:bg-orange-600 transition-all opacity-70">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+        </button>
+
+        <!-- Contador de Slides -->
+        <div id="slide-counter" class="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 text-gray-400 text-sm">
+            1 / 9
+        </div>
+    </div>
+
+    <!-- --- NOVO MODAL GEMINI --- -->
+    <div id="gemini-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <button id="modal-close-btn" onclick="closeGeminiModal()">&times;</button>
+            <h2 id="modal-title" class="text-2xl font-bold text-orange-400 mb-4">✨ Assistente de Marketing</h2>
+            
+            <div id="modal-event-selector" class="mb-4">
+                <p class="mb-2">Para qual evento deste trimestre você quer criar um post?</p>
+                <!-- Botões de evento serão injetados aqui -->
+            </div>
+
+            <div id="modal-loading" style="display: none;">
+                <div class="loader"></div>
+                <p class="text-center text-gray-300">Criando um post com a vibe do Growler...</p>
+            </div>
+
+            <div id="modal-result-container" style="display: none;">
+                <p class="text-lg font-bold">Aqui está sua sugestão de post:</p>
+                <pre id="modal-result-area" class="text-sm"></pre>
+                <button id="modal-copy-btn" onclick="copyResultText()">Copiar Texto</button>
+                <span id="copy-feedback" class="ml-2 text-green-400" style="display: none;">Copiado!</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- SCRIPT DE NAVEGAÇÃO EXISTENTE ---
+        document.addEventListener('DOMContentLoaded', () => {
+            const slides = document.querySelectorAll('.slide');
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            const counter = document.getElementById('slide-counter');
+            let currentSlide = 0;
+            const totalSlides = slides.length;
+
+            function showSlide(n) {
+                // Remover classe 'active' de todos
+                slides.forEach(slide => slide.classList.remove('active'));
+                
+                // Definir o slide atual
+                currentSlide = (n + totalSlides) % totalSlides;
+                
+                // Adicionar classe 'active' ao slide atual
+                slides[currentSlide].classList.add('active');
+                
+                // Atualizar contador
+                counter.textContent = `${currentSlide + 1} / ${totalSlides}`;
+
+                // Esconder/mostrar botões
+                prevBtn.style.display = currentSlide === 0 ? 'none' : 'flex';
+                nextBtn.style.display = currentSlide === totalSlides - 1 ? 'none' : 'flex';
+            }
+
+            // Event Listeners
+            prevBtn.addEventListener('click', () => showSlide(currentSlide - 1));
+            nextBtn.addEventListener('click', () => showSlide(currentSlide + 1));
+            
+            // Suporte para teclas de seta
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowRight') {
+                    showSlide(currentSlide + 1);
+                } else if (e.key === 'ArrowLeft') {
+                    showSlide(currentSlide - 1);
+                }
+            });
+
+            // Inicializar
+            showSlide(0);
+        });
+
+        // --- NOVOS SCRIPTS DA API GEMINI ---
+
+        const modal = document.getElementById('gemini-modal');
+        const eventSelector = document.getElementById('modal-event-selector');
+        const loadingSpinner = document.getElementById('modal-loading');
+        const resultContainer = document.getElementById('modal-result-container');
+        const resultArea = document.getElementById('modal-result-area');
+        const copyBtn = document.getElementById('modal-copy-btn');
+        const copyFeedback = document.getElementById('copy-feedback');
+
+        // Dados dos eventos para o Gerador de Post
+        const eventData = {
+            'Q1': [
+                { name: 'Summer Beer Fest', desc: 'Foco em chopes leves (Sours, Lagers, IPAs) e porções refrescantes.' },
+                { name: 'CarnaRock', desc: '"Aqui o rock não para". Marchinhas em versão rock e concurso "CarnaPet".' },
+                { name: 'St. Patrick\'s WEEK', desc: 'O evento do ano! Chopp verde, bandas de folk/rock e "Burger Irlandês".' }
+            ],
+            'Q2': [
+                { name: 'Páscoa Harmonizada', desc: 'Chopes escuros (Stouts) com chocolate. Prato com bacalhau no food truck.' },
+                { name: 'Minha Mãe é Rock\'n\'Roll', desc: 'Mãe que vier com filho(a) ganha a primeira bebida de cortesia.' },
+                { name: 'Arraiá do Rock', desc: 'Quentão com destilado artesanal, comidas típicas gourmet e rock junino.' }
+            ],
+            'Q3': [
+                { name: 'Semana do Rock', desc: 'Celebrar o Dia 13/07 com as bandas mais pedidas e "Desafio de Bandas" local.' },
+                { name: 'Pais Mestre Cervejeiro', desc: 'Voucher de chopp para pais. Tap Takeover de cervejaria parceira.' },
+                { name: 'Oktober-Rock-Fest', desc: 'Chopes alemães + Rock. Food truck com "Joelho de Porco Burger".' }
+            ],
+            'Q4': [
+                { name: 'Halloween Irlandês', desc: 'Data autêntica (Samhain). Concurso de fantasia com prêmio e drinks temáticos.' },
+                { name: 'Black Growler', desc: 'Foco em produto. Descontos em Kits, Garrafas e pacotes de "Confra da Firma".' },
+                { name: 'Natal Cervejeiro', desc: 'Kits de presente e "Growler da Virada" para as festas de Ano Novo.' }
+            ]
+        };
+
+        // Abre o modal e popula os botões de evento
+        function openGeminiModal(quarter) {
+            modal.style.display = 'flex';
+            eventSelector.innerHTML = '<p class="mb-2">Para qual evento deste trimestre você quer criar um post?</p>'; // Limpa e adiciona título
+            loadingSpinner.style.display = 'none';
+            resultContainer.style.display = 'none';
+            copyBtn.style.display = 'none';
+            copyFeedback.style.display = 'none';
+            eventSelector.style.display = 'block';
+
+            const events = eventData[quarter];
+            events.forEach(event => {
+                const btn = document.createElement('button');
+                btn.textContent = event.name;
+                // Usamos `JSON.stringify` para escapar as aspas corretamente no HTML
+                btn.onclick = () => generatePost(event.name, event.desc);
+                eventSelector.appendChild(btn);
+            });
+        }
+
+        // Fecha o modal
+        function closeGeminiModal() {
+            modal.style.display = 'none';
+        }
+
+        // Prepara para chamar a API
+        async function generatePost(eventName, eventDesc) {
+            eventSelector.style.display = 'none';
+            loadingSpinner.style.display = 'block';
+            resultContainer.style.display = 'none';
+
+            const systemPrompt = `Você é 'GG', o assistente de marketing digital do The Growler, um pub irlandês em Vinhedo-SP. Sua personalidade é animada, convidativa e 'rock'n'roll'. Você adora cerveja artesanal e a 'família' (os clientes). Você vai criar posts para o Instagram.
+Regras:
+- Seja 100% em português do Brasil.
+- Use emojis relevantes (3-5).
+- Inclua uma chamada para ação (call to action) forte.
+- Mantenha o tom divertido e focado na comunidade.
+- Mencione que o pub é pet friendly.
+- Mencione o food truck gourmet se o evento estiver relacionado (ex: Burger Irlandês).`;
+            
+            const userQuery = `Crie um post de Instagram para o evento: "${eventName}".
+Detalhes do evento: "${eventDesc}".
+Lembre-se de convidar a "Família Growler".`;
+
+            try {
+                const generatedText = await callGeminiAPI(systemPrompt, userQuery);
+                resultArea.textContent = generatedText;
+                resultContainer.style.display = 'block';
+                copyBtn.style.display = 'inline-block';
+                copyFeedback.style.display = 'none';
+            } catch (error) {
+                console.error('Erro na API Gemini:', error);
+                resultArea.textContent = 'Desculpe, não consegui criar o post. Tente novamente mais tarde. (Erro: ' + error.message + ')';
+                resultContainer.style.display = 'block';
+                copyBtn.style.display = 'none';
+            } finally {
+                loadingSpinner.style.display = 'none';
+            }
+        }
+
+        // Função para chamar a API Gemini (com retentativa simples)
+        async function callGeminiAPI(systemPrompt, userQuery, retries = 3, delay = 1000) {
+            const apiKey = ""; // Deixe em branco, será fornecido pelo ambiente
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+
+            const payload = {
+                contents: [{ parts: [{ text: userQuery }] }],
+                systemInstruction: {
+                    parts: [{ text: systemPrompt }]
+                },
+            };
+
+            for (let i = 0; i < retries; i++) {
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status} ${response.statusText}`);
+                    }
+
+                    const result = await response.json();
+                    
+                    if (result.candidates && result.candidates[0] && result.candidates[0].content && result.candidates[0].content.parts[0]) {
+                        return result.candidates[0].content.parts[0].text;
+                    } else {
+                        throw new Error('Formato de resposta inesperado da API.');
+                    }
+                } catch (error) {
+                    console.error(`Tentativa ${i + 1} falhou:`, error.message);
+                    if (i === retries - 1) throw error; // Lança o erro na última tentativa
+                    await new Promise(res => setTimeout(res, delay * Math.pow(2, i))); // Backoff exponencial
+                }
+            }
+        }
+
+        // Função para copiar o texto (compatível com iframe)
+        function copyResultText() {
+            const textToCopy = resultArea.textContent;
+            
+            // Cria um textarea temporário
+            const tempTextArea = document.createElement('textarea');
+            tempTextArea.value = textToCopy;
+            tempTextArea.style.position = 'absolute';
+            tempTextArea.style.left = '-9999px';
+            document.body.appendChild(tempTextArea);
+            
+            tempTextArea.select();
+            tempTextArea.setSelectionRange(0, 99999); // Para dispositivos móveis
+
+            try {
+                document.execCommand('copy');
+                copyFeedback.style.display = 'inline';
+                setTimeout(() => { copyFeedback.style.display = 'none'; }, 2000);
+            } catch (err) {
+                console.error('Não foi possível copiar o texto: ', err);
+            }
+
+            document.body.removeChild(tempTextArea);
+        }
+
+        // Fechar modal clicando fora dele
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                closeGeminiModal();
+            }
+        });
+
+    </script>
+
+</body>
+</html>
